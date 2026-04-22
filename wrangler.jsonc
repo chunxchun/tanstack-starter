@@ -13,7 +13,7 @@
 	"observability": {
 		"enabled": true
 	},
-	"upload_source_maps": true
+	"upload_source_maps": true,
 	/**
 	 * Smart Placement
 	 * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
@@ -42,4 +42,15 @@
 	 * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
 	 */
 	// "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
+	/**
+	 * D1 Database
+	 * Run `npx wrangler d1 create tanstack-starter-db` and paste the database_id below.
+	 */
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "tanstack-d1",
+			"database_id": "ce1a680b-c5a5-411f-8707-5410a6ec8274"
+		}
+	]
 }
