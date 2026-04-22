@@ -196,3 +196,18 @@ For TanStack Start specific documentation, visit [TanStack Start](https://tansta
 ```bash
 npx @better-auth/cli generate --config ./src/lib/auth.ts
 ```
+
+# drizzle
+
+## generate
+- compares TS schema to last migration file
+- creates a new .sql fiel in drizzle folder
+```bash
+npx drizzle-kit generate --config=drizzle.config.ts --name=init
+```
+
+## migrate
+- reads .sql files, applies only the new ones to the database
+```bash
+npx drizzle-kit migrate
+```
