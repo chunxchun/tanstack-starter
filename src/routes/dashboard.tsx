@@ -1,7 +1,7 @@
 import { useAuthenticate } from "@better-auth-ui/react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Spinner } from "@/components/ui/spinner";
-import { UserButton } from "#/components/user/user-button";
+import { UserButton } from "@/components/user/user-button";
 
 export const Route = createFileRoute("/dashboard")({
   component: RouteComponent,
