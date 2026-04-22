@@ -1,23 +1,27 @@
 import { createFileRoute } from '@tanstack/react-router'
-
+import {m} from '@/paraglide/messages'
 export const Route = createFileRoute('/about')({
-  component: About,
+  component: RouteComponent,
 })
 
-function About() {
-  return (
-    <main className="px-4 py-12">
-      <section className="island-shell rounded-2xl p-6 sm:p-8">
-        <p className="island-kicker mb-2">About</p>
-        <h1 className="display-title mb-3 text-4xl font-bold text-[var(--sea-ink)] sm:text-5xl">
-          A small starter with room to grow.
-        </h1>
-        <p className="m-0 max-w-3xl text-base leading-8 text-[var(--sea-ink-soft)]">
-          TanStack Start gives you type-safe routing, server functions, and
-          modern SSR defaults. Use this as a clean foundation, then layer in
-          your own routes, styling, and add-ons.
-        </p>
-      </section>
-    </main>
-  )
+function RouteComponent() {
+  const {locale} = Route.useParams()
+  const currentLocale = locale || 'en'
+
+  const content = {
+    en: { title: 'About Us', description: 'This is the about page.' },
+    es: { title: 'Sobre Nosotros', description: 'Esta es la página de información.' },
+    fr: { title: 'À Propos', description: 'Ceci est la page à propos.' },
+    cn: { title: '关于我们', description: '这是关于页面。' },
+    tw: { title: '關於我們', description: '這是關於頁面。' },
+    hk: { title: '關於我們', description: '這是關於頁面。' },
+  } as const
+
+  type Locale = keyof typeof content
+  const resolvedLocale: Locale = (currentLocale in content ? currentLocale : 'en') as Locale
+
+  return <div>
+    <h1>Hello "{content[resolvedLocale].title}"!</h1>
+    <p>{m.about_title()}</p>
+    </div>
 }

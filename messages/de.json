@@ -1,0 +1,13 @@
+{
+  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "example_message": "Guten Tag {username}",
+  "landing_page": {
+    "title": "Willkommen auf unserer Webseite",
+    "description": "Dies ist der beste Ort, um erstaunliche Inhalte zu finden."
+  },
+  "about_page": {
+    "title": "Über uns",
+    "description": "Wir sind ein Team von leidenschaftlichen Entwicklern."
+  },
+  "about_title": "Über uns"
+}
